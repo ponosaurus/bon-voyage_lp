@@ -1,12 +1,22 @@
 import React from 'react';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight, MessageCircle, Play } from 'lucide-react';
 import { EXTERNAL_CONFIG, HERO_CONTENT, IMAGE_ASSETS } from '../data/content';
 import { OctagramIcon } from './ui/OctagramIcon';
 import { SharpButton } from './ui/SharpButton';
 import { SmartImage } from './ui/SmartImage';
 import { Reveal } from './ui/Reveal';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  onVoteClick: () => void;
+  onConsultClick: () => void;
+}
+
+export const Hero: React.FC<HeroProps> = ({ onVoteClick, onConsultClick }) => {
+  const votingUrl = EXTERNAL_CONFIG.votingUrl.trim();
+  const hasVotingUrl = votingUrl.length > 0;
+  const instagramUrl = EXTERNAL_CONFIG.instagramUrl.trim();
+  const hasInstagramUrl = instagramUrl.length > 0;
+
   return (
     <section
       id="hero"
@@ -99,7 +109,7 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            {/* Frameless Ruled Schedule Masthead (replaces boxy card) */}
+            {/* Frameless Ruled Schedule Masthead */}
             <div className="mt-8 sm:mt-10 border-y border-hairline-strong py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -124,11 +134,12 @@ export const Hero: React.FC = () => {
               </div>
             </div>
 
-            {/* Primary & Secondary CTAs */}
+            {/* Primary Vote CTA & Secondary Trailer CTA */}
             <div className="mt-8 sm:mt-9 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 sm:gap-4">
               <SharpButton
-                href={EXTERNAL_CONFIG.entryFormUrl}
-                external
+                href={hasVotingUrl ? votingUrl : undefined}
+                external={hasVotingUrl}
+                onClick={hasVotingUrl ? undefined : onVoteClick}
                 variant="primary"
                 size="lg"
                 className="w-full sm:w-auto"
@@ -146,6 +157,32 @@ export const Hero: React.FC = () => {
                 <Play size={15} strokeWidth={1.5} className="text-crimson" />
                 <span>{HERO_CONTENT.secondaryCta}</span>
               </SharpButton>
+            </div>
+
+            {/* Subtle Instagram DM Consultation Sub-Link */}
+            <div className="mt-3.5">
+              {hasInstagramUrl ? (
+                <a
+                  href={instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 min-h-[44px] py-1.5 text-xs sm:text-[13px] font-medium text-amber hover:text-crimson transition-colors underline underline-offset-4 decoration-amber/50 hover:decoration-crimson"
+                >
+                  <MessageCircle size={14} strokeWidth={1.5} />
+                  <span>{HERO_CONTENT.consultLinkLabel}</span>
+                  <ArrowUpRight size={13} strokeWidth={1.5} />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onConsultClick}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] py-1.5 text-xs sm:text-[13px] font-medium text-amber hover:text-crimson transition-colors underline underline-offset-4 decoration-amber/50 hover:decoration-crimson cursor-pointer"
+                >
+                  <MessageCircle size={14} strokeWidth={1.5} />
+                  <span>{HERO_CONTENT.consultLinkLabel}</span>
+                  <ArrowUpRight size={13} strokeWidth={1.5} />
+                </button>
+              )}
             </div>
           </Reveal>
 

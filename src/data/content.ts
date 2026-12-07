@@ -5,13 +5,20 @@
  */
 
 export const EXTERNAL_CONFIG = {
-  /** 参加エントリー・相談フォームURL（Googleフォーム等に差し替え） */
-  entryFormUrl: 'https://docs.google.com/forms/',
+  /**
+   * Bon Voyage Project 公式の投票・申し込みページURL
+   * - 空文字（''）の間はクリック時に「現在はまだ投票期間前です」ポップアップを表示します。
+   * - リンク公開後にURLを記入すると、自動的に外部投票サイトへの遷移に切り替わります。
+   */
+  votingUrl: '',
+  /**
+   * 相談窓口用の公式 Instagram アカウントURL（DM相談用）
+   * - 空文字（''）の間はクリック時に「相談用Instagramは近日公開予定です」ポップアップを表示します。
+   * - アカウント開設後にURLを記入すると、自動的にInstagramへの遷移に切り替わります。
+   */
+  instagramUrl: '',
   /** YouTube アピール動画ID（公開後に11桁のIDを設定すると埋め込み再生に切り替わります。例: 'dQw4w9WgXcQ'） */
   youtubeVideoId: '',
-  /** 公式SNSリンク（アカウント開設・確定後に差し替え） */
-  instagramUrl: 'https://www.instagram.com/',
-  xUrl: 'https://x.com/',
 } as const;
 
 export interface ImageAssetSpec {
@@ -101,7 +108,7 @@ export const HEADER_CONTENT = {
     { label: 'Schedule', jp: '旅程・出版', href: '#schedule' },
     { label: 'FAQ', jp: '質問', href: '#faq' },
   ],
-  ctaLabel: '参加・相談フォーム',
+  ctaLabel: 'この旅行計画に投票する',
 } as const;
 
 export const HERO_CONTENT = {
@@ -111,8 +118,9 @@ export const HERO_CONTENT = {
   dateCode: '2027.03.09 TUE — 03.14 SUN',
   locationCode: 'ISTANBUL, TURKEY',
   dateNote: '※ 3月8日（月）出発の可能性あり（5泊6日）',
-  primaryCta: '参加・相談フォームへ進む',
+  primaryCta: 'この旅行計画に投票する',
   secondaryCta: '紹介動画を見る',
+  consultLinkLabel: '事前の質問・相談は Instagram DM へ',
   coordinates: '41°00′30″N 28°58′06″E',
   editionStamp: 'VOL.01 // GRAND BAZAAR EXPEDITION',
 } as const;
@@ -422,13 +430,49 @@ export const FAQ_CONTENT = {
 } as const;
 
 export const FOOTER_CONTENT = {
-  code: '07 / ENTRY & CONTACT',
+  code: '07 / VOTE & CONTACT',
   heading: 'イスタンブールでの体験を、一緒に丸ごと楽しみませんか？',
-  lead: '少し気になる・話だけ聞いてみたいという段階でも大歓迎です。下記フォームまたはSNSよりお気軽にご連絡ください。',
-  ctaButton: '参加・相談フォームを開く',
-  snsLabels: {
-    instagram: 'Instagram',
-    x: 'X (Twitter)',
-  },
+  lead: 'この旅行計画への応援・参加申し込みは、Bon Voyage Project 公式ページからの「投票」で行います。少しでも気になる方・話だけ聞いてみたいという段階の方も大歓迎ですので、InstagramのDMよりお気軽にご相談ください。',
+  voteButton: 'この旅行計画に投票する',
+  consultHeading: 'CONSULTATION DESK // INSTAGRAM DM',
+  consultNote: '質問・相談窓口（まずは話だけ聞いてみたい方もこちら）',
+  consultButton: 'InstagramのDMで相談する',
+  mobileConsultShort: 'DMで相談',
   copyright: '© 2026-2027 Bon voyage Project Istanbul Team.',
+} as const;
+
+export type NoticeModalType = 'voting' | 'instagram';
+
+export interface NoticeModalSpec {
+  badge: string;
+  accent: 'crimson' | 'amber';
+  title: string;
+  paragraphs: readonly string[];
+  subNote?: string;
+  closeLabel: string;
+}
+
+export const POPUP_NOTICES: Record<NoticeModalType, NoticeModalSpec> = {
+  voting: {
+    badge: 'VOTING NOTICE // BEFORE VOTING PERIOD',
+    accent: 'crimson',
+    title: '現在はまだ投票期間前です',
+    paragraphs: [
+      'この旅行計画への投票・申し込みは、Bon Voyage Project 公式の外部サイトにて行われます。',
+      '現在はまだ公式の投票ページが公開されていないため、投票期間がスタートし次第、こちらのボタンから投票ページへ進めるようになります。公開まで今しばらくお待ちください！',
+    ],
+    subNote:
+      '※ 企画について事前に聞いてみたいことがある方は、相談窓口（Instagram DM・近日公開予定）よりお気軽にご連絡ください。',
+    closeLabel: '閉じる',
+  },
+  instagram: {
+    badge: 'CONSULTATION DESK // COMING SOON',
+    accent: 'amber',
+    title: '相談用Instagramは近日公開予定です',
+    paragraphs: [
+      '「少し気になる」「まずは話だけ聞いてみたい」といった事前のご質問・ご相談は、InstagramのDMにて受け付ける予定です。',
+      '現在専用アカウントを準備中のため、近日中にリンクを設置いたします。もう少々お待ちください！',
+    ],
+    closeLabel: '閉じる',
+  },
 } as const;

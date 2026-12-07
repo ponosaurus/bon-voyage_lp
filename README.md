@@ -77,9 +77,9 @@ npm run build
 ### 後から差し替える項目
 
 1. **外部リンク・動画IDの設定**（`src/data/content.ts` 先頭の `EXTERNAL_CONFIG`）
-   - `entryFormUrl`: 参加エントリー・相談用 Google フォーム URL
+   - `votingUrl`: Bon Voyage Project 公式の投票ページ URL（空文字 `''` の間は「まだ投票期間前です」ポップアップを表示、URL記入後は自動で投票サイトへ遷移）
+   - `instagramUrl`: 相談窓口用の公式 Instagram アカウント URL（空文字 `''` の間は「近日公開予定です」ポップアップを表示、URL記入後は自動で Instagram へ遷移）
    - `youtubeVideoId`: アピール動画の YouTube 11桁動画 ID（設定すると埋め込みプレーヤーに自動切替）
-   - `instagramUrl` / `xUrl`: 公式 SNS アカウント URL
 2. **画像アセットの配置**（`public/images/`）
    - 実画像が未配置の状態でも羊皮紙＋二重罫線＋八芒星プレースホルダーが表示されます。以下のファイル名で `public/images/` に配置すると自動的に実画像へ切り替わります：
      - `hero-main.webp`, `movie-thumb.webp`, `strategy-first.webp`, `strategy-second.webp`
@@ -101,7 +101,7 @@ LP の設計・実装・文言修正を行う際は、以下の順番で `docs/`
 3. [docs/02_design.md](./docs/02_design.md) — **デザイン仕様・画像アセット一覧**: 「Bold Magazine Spread × Islamic Geometry × Travel Journal」の世界観、**角丸禁止（`border-radius: 0px`）ポリシー**、暖色ワントーンパレット、大型透過イラスト仕様
 4. [docs/03_tech-stack.md](./docs/03_tech-stack.md) — **技術仕様・実装ルール**: Vite + React + TypeScript / Tailwind CSS v4 / Framer Motion の技術選定、予定ディレクトリ構成、実装ルール、SEO / OGP 要件
 5. [docs/04_content-copy.md](./docs/04_content-copy.md) — **掲載文言・確定コピー集**: LP 各セクションにそのまま流し込める確定テキスト（Hero、4つの柱、4戦略比較実験、旅程、FAQ、CTA など）
-6. [docs/05_user-action-checklist.md](./docs/05_user-action-checklist.md) — **公開までの作業チェックリスト**: フォーム・SNS URL設定、画像10点の配置、動画ID連携、デプロイ・OGP確認手順
+6. [docs/05_user-action-checklist.md](./docs/05_user-action-checklist.md) — **公開までの作業チェックリスト**: 投票URL・相談用Instagram設定、透過イラスト・画像10点の配置、動画ID連携、公開確認手順
 
 ### 技術・デザイン方針（サマリー）
 

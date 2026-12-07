@@ -4,8 +4,14 @@ import { EXTERNAL_CONFIG, HEADER_CONTENT } from '../data/content';
 import { OctagramIcon } from './ui/OctagramIcon';
 import { SharpButton } from './ui/SharpButton';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  onVoteClick: () => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onVoteClick }) => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const votingUrl = EXTERNAL_CONFIG.votingUrl.trim();
+  const hasVotingUrl = votingUrl.length > 0;
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -33,7 +39,7 @@ export const Header: React.FC = () => {
         {/* Brand Logo */}
         <a
           href="#hero"
-          className="group inline-flex items-center gap-2.5 min-h-[44px] py-1 focus:outline-none"
+          className="group inline-flex items-center gap-2.5 min-h-[44px] py-1 focus:outline-none shrink-0"
           onClick={() => setMenuOpen(false)}
         >
           <OctagramIcon
@@ -52,12 +58,12 @@ export const Header: React.FC = () => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav aria-label="主要ナビゲーション" className="hidden lg:flex items-center gap-6 xl:gap-8">
+        <nav aria-label="主要ナビゲーション" className="hidden lg:flex items-center gap-5 xl:gap-7">
           {HEADER_CONTENT.navItems.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="group relative py-2 min-h-[44px] inline-flex flex-col justify-center text-ink hover:text-crimson transition-colors"
+              className="group relative py-2 min-h-[44px] inline-flex flex-col justify-center text-ink hover:text-crimson transition-colors whitespace-nowrap"
             >
               <span className="font-mono text-[11px] tracking-[0.14em] uppercase leading-tight">
                 {item.label}
@@ -74,13 +80,15 @@ export const Header: React.FC = () => {
         </nav>
 
         {/* Desktop CTA & Mobile Drawer Trigger */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <div className="hidden sm:block">
             <SharpButton
-              href={EXTERNAL_CONFIG.entryFormUrl}
-              external
+              href={hasVotingUrl ? votingUrl : undefined}
+              external={hasVotingUrl}
+              onClick={hasVotingUrl ? undefined : onVoteClick}
               variant="primary"
               size="sm"
+              className="whitespace-nowrap"
             >
               <span>{HEADER_CONTENT.ctaLabel}</span>
               <ArrowUpRight size={14} strokeWidth={1.5} />
@@ -144,12 +152,15 @@ export const Header: React.FC = () => {
 
             <div className="mt-5 pt-4 border-t border-hairline-strong">
               <SharpButton
-                href={EXTERNAL_CONFIG.entryFormUrl}
-                external
+                href={hasVotingUrl ? votingUrl : undefined}
+                external={hasVotingUrl}
+                onClick={() => {
+                  setMenuOpen(false);
+                  if (!hasVotingUrl) onVoteClick();
+                }}
                 variant="primary"
                 size="md"
                 className="w-full"
-                onClick={() => setMenuOpen(false)}
               >
                 <span>{HEADER_CONTENT.ctaLabel}</span>
                 <ArrowUpRight size={16} strokeWidth={1.5} />

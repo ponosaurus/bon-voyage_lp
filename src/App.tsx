@@ -1,7 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
-import { EXTERNAL_CONFIG, HERO_CONTENT } from './data/content';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
+import {
+  EXTERNAL_CONFIG,
+  FOOTER_CONTENT,
+  HERO_CONTENT,
+  POPUP_NOTICES,
+  type NoticeModalType,
+} from './data/content';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { ConceptMovie } from './components/ConceptMovie';
@@ -11,12 +17,19 @@ import { ExperimentPreview } from './components/ExperimentPreview';
 import { ScheduleRoadmap } from './components/ScheduleRoadmap';
 import { FaqSection } from './components/FaqSection';
 import { FooterCta } from './components/FooterCta';
+import { EditorialModal } from './components/ui/EditorialModal';
 import { IslamicDivider } from './components/ui/IslamicDivider';
 import { SharpButton } from './components/ui/SharpButton';
 
 export const App: React.FC = () => {
   const [pastHero, setPastHero] = useState(false);
   const [footerVisible, setFooterVisible] = useState(false);
+  const [activeNotice, setActiveNotice] = useState<NoticeModalType | null>(null);
+
+  const votingUrl = EXTERNAL_CONFIG.votingUrl.trim();
+  const hasVotingUrl = votingUrl.length > 0;
+  const instagramUrl = EXTERNAL_CONFIG.instagramUrl.trim();
+  const hasInstagramUrl = instagramUrl.length > 0;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -73,55 +86,68 @@ export const App: React.FC = () => {
         </svg>
 
         {/* Sticky Editorial Header */}
-        <Header />
+        <Header onVoteClick={() => setActiveNotice('voting')} />
 
-        {/* Main Magazine Spreads (Distinct paper tones & structures per section) */}
+        {/* Main Magazine Spreads */}
         <main>
-          {/* 00: Parchment Magazine Cover */}
-          <Hero />
-
-          {/* 01: Aged Paper Essay & Cinema Frame */}
+          <Hero
+            onVoteClick={() => setActiveNotice('voting')}
+            onConsultClick={() => setActiveNotice('instagram')}
+          />
           <ConceptMovie />
-
-          {/* 02: Full-Bleed Split (Parchment Left vs Warm Kraft Right) */}
           <TwoStageStrategy />
-
-          {/* 03: Parchment Alternating Zig-Zag Feature with Giant Numerals */}
           <FourPillars />
-
-          {/* Strategic Frieze Transition before Climax */}
           <IslamicDivider variant="band" accent="crimson" />
-
-          {/* 04: Warm Kraft Fieldwork Strategy Board */}
           <ExperimentPreview />
-
-          {/* 05: Aged Paper Railway Timetable & Bound Zine Showcase */}
           <ScheduleRoadmap />
-
-          {/* 06: Parchment Sticky Q&A Index */}
           <FaqSection />
         </main>
 
-        {/* 07: Warm Kraft + Boarding-Pass Invitation Finale */}
-        <FooterCta />
+        {/* Closing Vote & Consultation Finale */}
+        <FooterCta
+          onVoteClick={() => setActiveNotice('voting')}
+          onConsultClick={() => setActiveNotice('instagram')}
+        />
 
-        {/* Mobile Fixed Bottom CTA Bar (Hides at Hero & hides when Footer CTA enters view) */}
+        {/* Mobile Fixed Bottom CTA Bar (Vote + Instagram DM Consultation) */}
         <div
-          className={`sm:hidden fixed bottom-0 inset-x-0 z-40 border-t-2 border-ink bg-parchment/95 backdrop-blur-xs px-4 py-2.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`sm:hidden fixed bottom-0 inset-x-0 z-40 border-t-2 border-ink bg-parchment/95 backdrop-blur-xs px-3.5 py-2.5 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             showMobileBar ? 'translate-y-0' : 'translate-y-full'
           }`}
         >
-          <SharpButton
-            href={EXTERNAL_CONFIG.entryFormUrl}
-            external
-            variant="primary"
-            size="md"
-            className="w-full"
-          >
-            <span>{HERO_CONTENT.primaryCta}</span>
-            <ArrowUpRight size={16} strokeWidth={1.5} />
-          </SharpButton>
+          <div className="flex items-center gap-2">
+            <SharpButton
+              href={hasVotingUrl ? votingUrl : undefined}
+              external={hasVotingUrl}
+              onClick={hasVotingUrl ? undefined : () => setActiveNotice('voting')}
+              variant="primary"
+              size="sm"
+              className="flex-1 px-3 whitespace-nowrap"
+            >
+              <span>{HERO_CONTENT.primaryCta}</span>
+              <ArrowUpRight size={14} strokeWidth={1.5} />
+            </SharpButton>
+
+            <SharpButton
+              href={hasInstagramUrl ? instagramUrl : undefined}
+              external={hasInstagramUrl}
+              onClick={hasInstagramUrl ? undefined : () => setActiveNotice('instagram')}
+              variant="amber"
+              size="sm"
+              className="shrink-0 px-3 whitespace-nowrap"
+              ariaLabel={FOOTER_CONTENT.consultButton}
+            >
+              <MessageCircle size={14} strokeWidth={1.5} />
+              <span>{FOOTER_CONTENT.mobileConsultShort}</span>
+            </SharpButton>
+          </div>
         </div>
+
+        {/* Pre-Release Notice Popup Modal (Zero Border-Radius) */}
+        <EditorialModal
+          notice={activeNotice ? POPUP_NOTICES[activeNotice] : null}
+          onClose={() => setActiveNotice(null)}
+        />
       </div>
     </MotionConfig>
   );

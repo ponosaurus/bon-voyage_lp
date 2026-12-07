@@ -1,15 +1,21 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import { EXTERNAL_CONFIG, FOOTER_CONTENT, HEADER_CONTENT } from '../data/content';
 import { DoubleBorderCard } from './ui/DoubleBorderCard';
 import { OctagramIcon } from './ui/OctagramIcon';
 import { Reveal } from './ui/Reveal';
 import { SharpButton } from './ui/SharpButton';
 
-export const FooterCta: React.FC = () => {
-  const hasInstagram = EXTERNAL_CONFIG.instagramUrl.trim().length > 0;
-  const hasX = EXTERNAL_CONFIG.xUrl.trim().length > 0;
-  const hasAnySns = hasInstagram || hasX;
+interface FooterCtaProps {
+  onVoteClick: () => void;
+  onConsultClick: () => void;
+}
+
+export const FooterCta: React.FC<FooterCtaProps> = ({ onVoteClick, onConsultClick }) => {
+  const votingUrl = EXTERNAL_CONFIG.votingUrl.trim();
+  const hasVotingUrl = votingUrl.length > 0;
+  const instagramUrl = EXTERNAL_CONFIG.instagramUrl.trim();
+  const hasInstagramUrl = instagramUrl.length > 0;
 
   return (
     <footer
@@ -17,7 +23,7 @@ export const FooterCta: React.FC = () => {
       className="scroll-mt-16 pt-20 pb-28 sm:py-28 bg-kraft kraft-ruled-grid border-t-2 border-ink"
     >
       <div className="max-w-[1040px] mx-auto px-5 sm:px-8">
-        {/* Boarding-Pass / Expedition Invitation Finale (Reserved DoubleBorderCard #2) */}
+        {/* Boarding-Pass / Expedition Invitation Finale */}
         <Reveal>
           <DoubleBorderCard
             accent="crimson"
@@ -33,7 +39,7 @@ export const FooterCta: React.FC = () => {
                 </span>
               </div>
               <span className="font-mono text-[10px] tracking-[0.2em] text-parchment/85 uppercase">
-                BOARDING INVITATION // IST 2027
+                BON VOYAGE PROJECT // IST 2027
               </span>
             </div>
 
@@ -42,63 +48,49 @@ export const FooterCta: React.FC = () => {
                 {FOOTER_CONTENT.heading}
               </h2>
 
-              <p className="mt-5 text-sm sm:text-base leading-[1.95] text-sepia max-w-xl mx-auto">
+              <p className="mt-5 text-sm sm:text-base leading-[1.95] text-sepia max-w-2xl mx-auto">
                 {FOOTER_CONTENT.lead}
               </p>
 
-              {/* Primary CTA Button */}
+              {/* Primary Vote CTA Button */}
               <div className="mt-9 sm:mt-10 flex justify-center">
                 <SharpButton
-                  href={EXTERNAL_CONFIG.entryFormUrl}
-                  external
+                  href={hasVotingUrl ? votingUrl : undefined}
+                  external={hasVotingUrl}
+                  onClick={hasVotingUrl ? undefined : onVoteClick}
                   variant="primary"
                   size="lg"
-                  className="w-full sm:w-auto min-w-[290px]"
+                  className="w-full sm:w-auto min-w-[300px]"
                 >
-                  <span>{FOOTER_CONTENT.ctaButton}</span>
+                  <span>{FOOTER_CONTENT.voteButton}</span>
                   <ArrowUpRight size={18} strokeWidth={1.5} />
                 </SharpButton>
               </div>
 
-              {/* SNS Links (Auto-hidden individually if set to '') */}
-              {hasAnySns && (
-                <div className="mt-9 pt-6 border-t border-dashed border-ink/30 max-w-md mx-auto">
-                  <span className="block font-mono text-[10px] font-bold tracking-[0.22em] text-amber uppercase mb-3.5">
-                    OFFICIAL SNS ACCOUNTS
-                  </span>
-                  <div className="flex flex-wrap items-center justify-center gap-3">
-                    {hasInstagram && (
-                      <SharpButton
-                        href={EXTERNAL_CONFIG.instagramUrl}
-                        external
-                        variant="amber"
-                        size="sm"
-                        className="min-w-[152px]"
-                      >
-                        <span className="font-mono font-bold">
-                          {FOOTER_CONTENT.snsLabels.instagram}
-                        </span>
-                        <ArrowUpRight size={14} strokeWidth={1.5} />
-                      </SharpButton>
-                    )}
+              {/* Instagram DM Consultation Desk */}
+              <div className="mt-9 pt-7 border-t border-dashed border-ink/30 max-w-lg mx-auto">
+                <span className="block font-mono text-[10px] font-bold tracking-[0.22em] text-amber uppercase mb-1.5">
+                  {FOOTER_CONTENT.consultHeading}
+                </span>
+                <p className="text-xs sm:text-[13px] text-sepia mb-4">
+                  {FOOTER_CONTENT.consultNote}
+                </p>
 
-                    {hasX && (
-                      <SharpButton
-                        href={EXTERNAL_CONFIG.xUrl}
-                        external
-                        variant="amber"
-                        size="sm"
-                        className="min-w-[152px]"
-                      >
-                        <span className="font-mono font-bold">
-                          {FOOTER_CONTENT.snsLabels.x}
-                        </span>
-                        <ArrowUpRight size={14} strokeWidth={1.5} />
-                      </SharpButton>
-                    )}
-                  </div>
+                <div className="flex justify-center">
+                  <SharpButton
+                    href={hasInstagramUrl ? instagramUrl : undefined}
+                    external={hasInstagramUrl}
+                    onClick={hasInstagramUrl ? undefined : onConsultClick}
+                    variant="amber"
+                    size="md"
+                    className="w-full sm:w-auto min-w-[260px]"
+                  >
+                    <MessageCircle size={16} strokeWidth={1.5} />
+                    <span>{FOOTER_CONTENT.consultButton}</span>
+                    <ArrowUpRight size={15} strokeWidth={1.5} />
+                  </SharpButton>
                 </div>
-              )}
+              </div>
             </div>
           </DoubleBorderCard>
         </Reveal>
