@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  /* Unified Warm Editorial Palette — Bold Magazine Spread × Islamic Geometry × Travel Journal */
+  --color-parchment: #F4EFE6;
+  --color-aged: #EAE2D3;
+  --color-kraft: #DDD0BC;
+  --color-kraft-deep: #CEBEA5;
+  --color-ink: #2A211C;
+  --color-sepia: #63544B;
+  --color-crimson: #8C1D18;
+  --color-crimson-dark: #66120E;
+  --color-amber: #8A4B22;
+  --color-brass: #B88E38;
+  --color-hairline: rgba(42, 33, 28, 0.18);
+  --color-hairline-strong: rgba(42, 33, 28, 0.36);
+
+  /* Typography */
+  --font-mincho: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-display: "Cormorant Garamond", "Shippori Mincho", serif;
+  --font-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Enforce strict zero border-radius across all tokens */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+  --radius-4xl: 0px;
+  --radius-full: 0px;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-radius: 0px !important;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "palt" 1;
+  }
+
+  ::selection {
+    background-color: var(--color-crimson);
+    color: var(--color-parchment);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--color-crimson);
+    outline-offset: 3px;
+  }
+}
+
+/* Lightweight Tiled Paper Grain Overlay (avoids mobile Safari full-viewport blend lag) */
+.paper-noise-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+  opacity: 0.038;
+}
+
+/* Chamfered 45-degree corners for solid ticket stamps & badges */
+.chamfer-sm {
+  clip-path: polygon(
+    6px 0,
+    calc(100% - 6px) 0,
+    100% 6px,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    6px 100%,
+    0 calc(100% - 6px),
+    0 6px
+  );
+}
+
+.chamfer-md {
+  clip-path: polygon(
+    10px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    10px 100%,
+    0 calc(100% - 10px),
+    0 10px
+  );
+}
+
+/* Vertical Japanese Editorial Typography */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* Subtle Warm Islamic Geometric Lattice Patterns */
+.islamic-lattice-subtle {
+  background-image:
+    linear-gradient(45deg, rgba(184, 142, 56, 0.07) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(184, 142, 56, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.amber-lattice-subtle {
+  background-image:
+    linear-gradient(45deg, rgba(138, 75, 34, 0.065) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(138, 75, 34, 0.065) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.kraft-ruled-grid {
+  background-image:
+    linear-gradient(to right, rgba(42, 33, 28, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(42, 33, 28, 0.055) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
