@@ -39,7 +39,7 @@ export const FourPillars: React.FC = () => {
               className="hidden sm:block font-display italic font-bold text-7xl lg:text-[108px] leading-[0.8] text-brass/35 select-none"
               aria-hidden="true"
             >
-              03
+              04
             </span>
           </div>
         </Reveal>
@@ -122,9 +122,13 @@ export const FourPillars: React.FC = () => {
                       </div>
                     </div>
 
-                    <h3 className="font-mincho text-2xl sm:text-[30px] lg:text-[34px] font-extrabold leading-[1.32] text-ink mb-4">
+                    <h3 className="font-mincho text-[28px] sm:text-[34px] lg:text-[40px] font-extrabold leading-[1.24] text-ink mb-2.5">
                       {pillar.title}
                     </h3>
+
+                    <p className="font-mincho text-base sm:text-lg font-bold leading-[1.55] text-crimson border-l-[3px] border-crimson pl-3 mb-4">
+                      {pillar.subtitle}
+                    </p>
 
                     <p className="text-sm sm:text-base leading-[1.95] text-sepia max-w-xl">
                       {pillar.body}

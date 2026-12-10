@@ -5,6 +5,10 @@
  */
 
 export const EXTERNAL_CONFIG = {
+  /** Bon Voyage Project 公式サイトURL */
+  officialSiteUrl: 'https://bonvoyage-project.com/',
+  /** 登録時に抽選券がお互い1枚ずつ増える招待コード */
+  inviteCode: 'BV-075043',
   /**
    * Bon Voyage Project 公式の投票・申し込みページURL
    * - 空文字（''）の間はクリック時に「現在はまだ投票期間前です」ポップアップを表示します。
@@ -13,8 +17,7 @@ export const EXTERNAL_CONFIG = {
   votingUrl: '',
   /**
    * 相談窓口用の公式 Instagram アカウントURL（DM相談用）
-   * - 空文字（''）の間はクリック時に「相談用Instagramは近日公開予定です」ポップアップを表示します。
-   * - アカウント開設後にURLを記入すると、自動的にInstagramへの遷移に切り替わります。
+   * - 空文字（''）の間はクリック時に「相談用アカウントは近日公開予定です」ポップアップを表示します。
    */
   instagramUrl: 'https://www.instagram.com/mibuki.takei/',
   /**
@@ -59,36 +62,36 @@ export const IMAGE_ASSETS = {
   pillarApp: {
     filename: 'pillar-app.webp',
     src: `${BASE_URL}images/pillar-app.webp`,
-    alt: 'AIコーディングによる値切り交渉アプリの共同制作風景',
-    ratioLabel: 'CUTOUT // 4:3',
-    sceneHint: '背景透過イラスト推奨：ノートPC・交渉アプリUIスマホ・付箋',
+    alt: 'アプリ開発：AIコーディングによる値切り交渉アプリの共同制作風景',
+    ratioLabel: 'CUTOUT // 5:4',
+    sceneHint: '背景透過イラスト推奨：PCを囲んで交渉アプリを共同制作する開発風景',
   },
-  pillarSweets: {
-    filename: 'pillar-sweets.webp',
-    src: `${BASE_URL}images/pillar-sweets.webp`,
-    alt: '砂糖祭特別企画『日/土 お菓子交換外交』の日本菓子とトルコ菓子',
-    ratioLabel: 'CUTOUT // 4:3',
-    sceneHint: '背景透過イラスト推奨：抹茶・和三盆等の日本菓子とトルコ菓子',
+  pillarExchange: {
+    filename: 'pillar-exchange.webp',
+    src: `${BASE_URL}images/pillar-exchange.webp`,
+    alt: '現地の人との交流：お菓子交換やカドゥキョイでの現地トルコ学生との交流・ヒアリング風景',
+    ratioLabel: 'CUTOUT // 5:4',
+    sceneHint: '背景透過イラスト推奨：日本菓子とトルコ菓子・チャイを囲む現地学生との交流風景',
   },
-  pillarInterview: {
-    filename: 'pillar-interview.webp',
-    src: `${BASE_URL}images/pillar-interview.webp`,
-    alt: 'カドゥキョイのカフェで現地トルコ学生から生の交渉術をヒアリングする様子',
-    ratioLabel: 'CUTOUT // 4:3',
-    sceneHint: '背景透過イラスト推奨：開かれた攻略フィールドノート・ペン・チャイ',
+  pillarBargain: {
+    filename: 'pillar-bargain.webp',
+    src: `${BASE_URL}images/pillar-bargain.webp`,
+    alt: '値切り交渉：営業再開したバザールで自作アプリを片手に店主と交渉する様子',
+    ratioLabel: 'CUTOUT // 5:4',
+    sceneHint: '背景透過イラスト推奨：バザールでスマホアプリを片手に店主と値切り交渉する風景',
   },
-  pillarBazaar: {
-    filename: 'pillar-bazaar.webp',
-    src: `${BASE_URL}images/pillar-bazaar.webp`,
-    alt: 'バザール比較実験とカラキョイ伝統工芸工房でのプチお仕事体験',
-    ratioLabel: 'CUTOUT // 4:3',
-    sceneHint: '背景透過イラスト推奨：伝統陶器・真鍮天秤・スマホを構える手元',
+  pillarWriting: {
+    filename: 'pillar-writing.webp',
+    src: `${BASE_URL}images/pillar-writing.webp`,
+    alt: 'ブログや同人誌の執筆：開発体験と旅の全記録を記事・ZINEとして編集・執筆する様子',
+    ratioLabel: 'CUTOUT // 5:4',
+    sceneHint: '背景透過イラスト推奨：旅ノート・写真・PC・冊子原稿を広げて執筆・編集する風景',
   },
   zineMockup: {
     filename: 'zine-mockup.webp',
     src: `${BASE_URL}images/zine-mockup.webp`,
     alt: '帰国後に制作する同人誌・ブログ記録集のモックアップイメージ',
-    ratioLabel: 'CUTOUT // 5:4',
+    ratioLabel: 'CUTOUT // 16:11',
     sceneHint: '背景透過イラスト推奨：同人誌（ZINE）冊子見開きモックアップ',
   },
 } as const satisfies Record<string, ImageAssetSpec>;
@@ -109,6 +112,7 @@ export const HEADER_CONTENT = {
   brandEn: 'BON VOYAGE // ISTANBUL',
   brandSub: 'FIELDWORK EDITION 2027',
   navItems: [
+    { label: 'About', jp: 'プログラム', href: '#about' },
     { label: 'Concept', jp: '思想', href: '#concept' },
     { label: 'Strategy', jp: '二段構え', href: '#strategy' },
     { label: 'Plan', jp: '4つの挑戦', href: '#pillars' },
@@ -134,13 +138,49 @@ export const HERO_CONTENT = {
   editionStamp: 'VOL.01 // GRAND BAZAAR EXPEDITION',
 } as const;
 
+export const ABOUT_BVP_CONTENT = {
+  code: '01 / ABOUT PROGRAM',
+  enSub: 'FULLY SPONSORED EXPEDITION // CAPTAIN CANDIDATE PLAN',
+  headingEn: 'Bon Voyage Project',
+  headingJpSuffix: 'とは？',
+  leadParagraphs: [
+    '「Bon Voyage Project」は、旅行計画の人気投票、または抽選で海外旅行に行けるプログラムです。パスポート取得・航空券・宿泊・海外旅行保険などの旅行資金を全額支援してもらいながら海外へ渡航することができます。',
+    'このページは、Captain（リーダー）候補生として立候補しているイスタンブール旅行計画「自作アプリで値切りに挑む旅」の企画紹介ページです。',
+  ],
+  ticketBadge: 'INVITATION CODE // BONUS LOTTERY',
+  ticketLabel: '招待コード',
+  ticketDescription:
+    'プログラム登録時に招待コードを入力すると、お互い1枚ずつ抽選券が増えます！ぜひお使いください。',
+  officialLinkLabel: 'Bon Voyage Project 公式サイトを見る',
+  points: [
+    {
+      code: 'POINT 01',
+      enLabel: 'FULL SUPPORT',
+      title: '旅行資金を全額支援',
+      body: 'パスポート取得・航空券・宿泊・海外旅行保険など、渡航にかかる旅行資金が全額サポートされます。',
+    },
+    {
+      code: 'POINT 02',
+      enLabel: 'VOTE OR LOTTERY',
+      title: '人気投票・抽選で渡航決定',
+      body: 'Captain候補生が企画した旅行計画への「人気投票」または「抽選」によって、実際の渡航企画と参加メンバーが決まります。',
+    },
+    {
+      code: 'POINT 03',
+      enLabel: 'JOIN OR CHEER',
+      title: '応援投票・参加相談を募集中',
+      body: '「企画を応援したい」「一緒に旅してみたい」という方は、公式ページからの投票やSNSのDM相談から気軽に関われます。',
+    },
+  ],
+} as const;
+
 export const CONCEPT_CONTENT = {
-  code: '01 / CONCEPT',
+  code: '02 / CONCEPT',
   heading: '旅を、5泊6日で終わらせない。',
   leadParagraphs: [
     'ただ観光するだけの5泊6日じゃ物足りない。そう思いませんか？',
     '旅の貴重な時間を最大限に活かす鍵は、「旅行前の準備」と「帰国後のアウトプット」にあります。',
-    '渡航前にAIを使って値切り交渉アプリを自作し、祝祭のイスタンブールで現地の人々と深く交流。そして帰国後は、開発体験と旅の全記録を同人誌やブログとして形に残します。',
+    '渡航前にAIを使って値切り交渉アプリを自作し、祝祭のイスタンブールで現地の人々と深く交流。そして帰国後は、開発体験と旅の全記録をブログや同人誌として形に残します。',
     '美しい思い出も、実践的な経験も、手元に残る成果物も、すべて叶えます。',
   ],
   phases: [
@@ -154,19 +194,19 @@ export const CONCEPT_CONTENT = {
       code: 'PHASE 02',
       period: '3/9〜14',
       title: '現地渡航（3/9〜14）',
-      summary: '砂糖祭の交流＆バザールでのガチ実験',
+      summary: '砂糖祭の現地交流＆バザールでのガチ値切り実験',
     },
     {
       code: 'PHASE 03',
       period: '4〜6月',
       title: '帰国後制作（4〜6月）',
-      summary: '旅と開発の記録を同人誌・ブログとして公開',
+      summary: '旅と開発の記録をブログや同人誌として執筆・公開',
     },
   ],
 } as const;
 
 export const STRATEGY_CONTENT = {
-  code: '02 / STRATEGY',
+  code: '03 / STRATEGY',
   heading: '「砂糖祭」と「バザール再開」を味方につける。',
   intro:
     '2027年3月9日〜11日のイスタンブールは、イスラム教の断食明けを祝う大型祝祭「ラマザン・バイラム（砂糖祭）」の真っ最中。グランドバザールなどの大型市場はすべて休業した状態で旅がスタートします。この特別なカレンダーを逆手にとった、二段構えの計画を用意しました。',
@@ -175,7 +215,7 @@ export const STRATEGY_CONTENT = {
     badge: 'ラマザン・バイラム（砂糖祭）期間',
     bazaarState: '大型市場：休業',
     title: '砂糖祭の祝祭ムード × インプット＆交流',
-    body: '甘いお菓子を贈り合う祝祭の空気を体感しながら、『日/土 お菓子交換外交』や現地学生への交渉術ヒアリング、伝統工房でのプチお仕事体験を実施。後半戦に向けた「リアルな攻略法」を仕上げます。',
+    body: '甘いお菓子を贈り合う祝祭の空気を体感しながら、『日/土 お菓子交換外交』や現地学生への交渉術ヒアリング、申し込み制の現地体験イベントへの参加を実施。後半戦に向けた「リアルな攻略法」を仕上げます。',
     image: IMAGE_ASSETS.strategyFirst,
   },
   secondHalf: {
@@ -189,50 +229,54 @@ export const STRATEGY_CONTENT = {
 } as const;
 
 export const PILLARS_CONTENT = {
-  code: '03 / WHAT WE DO',
+  code: '04 / WHAT WE DO',
   heading: 'この旅を彩る、4つの挑戦',
   welcomeBanner: {
     title: '開発未経験でも大歓迎！',
     description: '役割分担しながら進めるため、プログラミング経験は不問です。',
-    tags: ['#AI開発', '#現地取材', '#写真・映像', '#デザイン', '#編集・執筆'],
+    tags: ['#アプリ開発', '#現地交流・取材', '#値切り交渉', '#写真・デザイン', '#ブログ・同人誌執筆'],
   },
   items: [
     {
       num: '01',
-      enLabel: 'AI APP CO-CREATION',
-      title: 'AIコーディングで「値切り交渉アプリ」を自作',
-      body: '渡航前の1〜2月に、AIを活用して交渉サポート＆記録アプリを共同制作。模擬バザールでのリハーサルも行い、実践的な開発体験を積みます。',
+      enLabel: 'AI APP DEVELOPMENT',
+      title: 'アプリ開発',
+      subtitle: 'AIコーディングで「値切り交渉アプリ」を共同制作',
+      body: '渡航前の1〜2月に、AIを活用して交渉サポート＆記録アプリをチームで自作。模擬バザールでのリハーサルも行い、初心者でも楽しみながら実践的な開発体験を積みます。',
       image: IMAGE_ASSETS.pillarApp,
     },
     {
       num: '02',
-      enLabel: 'HALAL SWEETS DIPLOMACY',
-      title: '砂糖祭特別企画『日/土 お菓子交換外交』',
-      body: 'イスラム文化に配慮したハラル対応・植物性中心の日本菓子（和三盆・抹茶菓子・煎餅など）を持参。トルコのバクラヴァ等と交換し、現地の学生や家族と自然に打ち解けます。',
-      image: IMAGE_ASSETS.pillarSweets,
+      enLabel: 'LOCAL EXCHANGE',
+      title: '現地の人との交流',
+      subtitle: '砂糖祭の『お菓子交換外交』＆現地学生ヒアリング',
+      body: 'ハラル配慮・植物性中心の日本菓子（和三盆・抹茶菓子・煎餅など）を持参してトルコ菓子と交換。さらに学生街カドゥキョイで現地学生と交流し、ガイドブックに載っていないリアルな言い回し・相場感・マナーを聞き出します。',
+      image: IMAGE_ASSETS.pillarExchange,
     },
     {
       num: '03',
-      enLabel: 'LOCAL STUDENT INTERVIEW',
-      title: '現地トルコ学生から「生の交渉術」をヒアリング',
-      body: 'アジア側の学生街カドゥキョイで現地学生と交流。ガイドブックには載っていないリアルな言い回し・相場感・絶対に避けるべきマナーを聞き出し、攻略メモ化します。',
-      image: IMAGE_ASSETS.pillarInterview,
+      enLabel: 'BAZAAR BARGAINING',
+      title: '値切り交渉',
+      subtitle: '営業再開のバザールで挑む、本気の比較実験',
+      body: '連休明けに活気が戻るグランドバザールやエジプシャン・バザールへ突入。自作アプリと現地学生直伝のノウハウを手に値切り交渉へ挑み、価格推移や店主の反応をリアルなデータとして記録します。',
+      image: IMAGE_ASSETS.pillarBargain,
     },
     {
       num: '04',
-      enLabel: 'BAZAAR EXPERIMENT & CRAFT',
-      title: 'バザール比較実験＆伝統工房プチお仕事体験',
-      body: '再開したバザールでの交渉実験に加え、カラキョイ周辺の伝統工芸工房で製作体験にも挑みます。',
-      image: IMAGE_ASSETS.pillarBazaar,
+      enLabel: 'BLOG & ZINE WRITING',
+      title: 'ブログや同人誌の執筆',
+      subtitle: '開発と旅の全記録を、手元に残る作品として発信',
+      body: '帰国後の4〜6月に、アプリ開発の裏側・現地での出会い・バザール交渉実験の結果をブログ記事や同人誌（ZINE）として執筆・編集。即売会での頒布やWeb公開を通じて、5泊6日の体験を一生の成果物に残します。',
+      image: IMAGE_ASSETS.pillarWriting,
     },
   ],
 } as const;
 
 export const EXPERIMENT_CONTENT = {
-  code: '04 / THE EXPERIMENT',
+  code: '05 / THE EXPERIMENT',
   heading: '同一商品・4つの戦略でガチ比較実験',
   description:
-    '共通のターゲット商品（チャイグラスセット、ミニモザイクランプ、陶器小皿など）を定め、4つの異なる戦略で別々の店舗へ挑戦。初期提示額からの価格推移・最終割引率・所要時間・店主の反応をすべて記録し、同人誌の目玉コンテンツとしてデータ化します。',
+    '共通のターゲット商品（チャイグラスセット、ミニモザイクランプ、陶器小皿など）を定め、4つの異なる戦略で別々の店舗へ挑戦。初期提示額からの価格推移・最終割引率・所要時間・店主の反応をすべて記録し、ブログ・同人誌の目玉コンテンツとしてデータ化します。',
   metrics: ['初期提示額からの価格推移', '最終割引率', '所要時間', '店主の反応・会話ログ'],
   targetItems: ['チャイグラスセット', 'ミニモザイクランプ', '陶器小皿'],
   strategies: [
@@ -271,7 +315,7 @@ export const EXPERIMENT_CONTENT = {
 } as const;
 
 export const SCHEDULE_CONTENT = {
-  code: '05 / SCHEDULE',
+  code: '06 / SCHEDULE',
   heading: '5泊6日の旅と、その前後',
   itinerarySubheading: '5泊6日スケジュール（3/9出発モデル）',
   itineraryNote: '※ 航空券の状況等により3月8日（月）出発・5泊6日となる可能性があります。',
@@ -299,9 +343,9 @@ export const SCHEDULE_CONTENT = {
       dateLabel: '3/11 木',
       phase: 'FIRST HALF',
       isHighlight: false,
-      title: '伝統工房体験＆新市街アート散策',
+      title: '現地体験イベント参加＆新市街散策',
       description:
-        '午前はカラキョイ周辺の伝統工芸工房で体験。午後はガラタ塔周辺のギャラリーやカフェで交流・取材。',
+        '午前は申し込んで参加できる現地の体験系イベント（カルチャー・ワークショップ等）を満喫。午後はカラキョイ〜ガラタ塔周辺のカフェや街並みを巡りながら交流・取材。',
     },
     {
       dayCode: 'DAY 04',
@@ -319,7 +363,7 @@ export const SCHEDULE_CONTENT = {
       isHighlight: false,
       title: 'エジプシャン・バザール最終交渉＆同人誌編集会議',
       description:
-        'スパイスや茶葉の市場で追加検証。夕方はハマム（トルコ式公衆浴場）で疲れを癒やし、夜に同人誌の章立て・担当を決定。',
+        'スパイスや茶葉の市場で追加検証。夕方はハマム（トルコ式公衆浴場）で疲れを癒やし、夜にブログ・同人誌の章立て・担当を決定。',
     },
     {
       dayCode: 'DAY 06',
@@ -345,7 +389,7 @@ export const SCHEDULE_CONTENT = {
     },
     {
       period: '2027.02',
-      text: '交渉アプリ開発、現地学生・工房への事前アポ取り、模擬バザール練習会',
+      text: '交渉アプリ開発、現地学生との事前連絡・体験イベント申し込み、模擬バザール練習会',
       isCurrentTrip: false,
     },
     {
@@ -355,7 +399,7 @@ export const SCHEDULE_CONTENT = {
     },
     {
       period: '2027.04',
-      text: 'データ図解化、執筆・編集。連絡先を交換した現地学生・店主とのオンラインお披露目打ち上げ',
+      text: 'データ図解化、ブログ・同人誌の執筆・編集。連絡先を交換した現地学生・店主とのオンラインお披露目打ち上げ',
       isCurrentTrip: false,
     },
     {
@@ -392,7 +436,7 @@ export const SCHEDULE_CONTENT = {
 } as const;
 
 export const FAQ_CONTENT = {
-  code: '06 / FAQ',
+  code: '07 / FAQ',
   heading: 'よくある質問',
   subheading: '参加前の疑問や不安にお答えします。',
   items: [
@@ -400,7 +444,7 @@ export const FAQ_CONTENT = {
       num: 'Q1',
       question: 'プログラミングやアプリ開発の経験が全くないのですが、参加できますか？',
       answer:
-        '大歓迎です！AIコーディングを使うため初心者でも一緒に開発に関われますし、取材・写真・デザイン・編集など開発以外の役割もたくさんあります。',
+        '大歓迎です！AIコーディングを使うため初心者でも一緒に開発に関われますし、現地取材・写真・デザイン・ブログや同人誌の編集・執筆など開発以外の役割もたくさんあります。',
     },
     {
       num: 'Q2',
@@ -410,7 +454,7 @@ export const FAQ_CONTENT = {
     },
     {
       num: 'Q3',
-      question: '帰国後のアウトプット（同人誌やブログ）は必須ですか？忙しくなった場合はどうなりますか？',
+      question: '帰国後のアウトプット（ブログや同人誌の執筆）は必須ですか？忙しくなった場合はどうなりますか？',
       answer:
         'どのような媒体・ボリュームで公開するかは、参加メンバーのスケジュールやキャパシティを見て柔軟に調整する予定です。無理のない範囲で一緒に形にしましょう。',
     },
@@ -418,7 +462,7 @@ export const FAQ_CONTENT = {
       num: 'Q4',
       question: '砂糖祭で大型バザールが閉まっている期間は退屈になりませんか？',
       answer:
-        'むしろ一番の醍醐味です！街全体がお祝いムードに包まれる特別な時期に、現地学生との交流会や伝統工房での体験、個人商店でのウォームアップなど、前半ならではの濃い企画を詰め込んでいます。',
+        'むしろ一番の醍醐味です！街全体がお祝いムードに包まれる特別な時期に、現地学生との交流会や申し込み制の体験イベント参加、個人商店でのウォームアップなど、前半ならではの濃い企画を詰め込んでいます。',
     },
     {
       num: 'Q5',
@@ -436,7 +480,7 @@ export const FAQ_CONTENT = {
 } as const;
 
 export const FOOTER_CONTENT = {
-  code: '07 / VOTE & CONTACT',
+  code: '08 / VOTE & CONTACT',
   heading: 'イスタンブールでの体験を、一緒に丸ごと楽しみませんか？',
   lead: 'この旅行計画への応援・参加申し込みは、Bon Voyage Project 公式ページからの「投票」で行います。少しでも気になる方・話だけ聞いてみたいという段階の方も大歓迎ですので、Instagram または X のDMよりお気軽にご相談ください。',
   voteButton: 'この旅行計画に投票する',

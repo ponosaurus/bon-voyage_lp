@@ -17,7 +17,7 @@ export const ConceptSection: React.FC = () => {
               className="font-display italic font-bold text-6xl sm:text-8xl lg:text-[116px] leading-[0.78] text-brass/45 select-none"
               aria-hidden="true"
             >
-              01
+              02
             </span>
             <div className="pb-1">
               <div className="inline-flex items-center gap-2.5">

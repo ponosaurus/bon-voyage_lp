@@ -58,7 +58,7 @@ export const Header: React.FC<HeaderProps> = ({ onVoteClick }) => {
         </a>
 
         {/* Desktop Navigation */}
-        <nav aria-label="主要ナビゲーション" className="hidden lg:flex items-center gap-5 xl:gap-7">
+        <nav aria-label="主要ナビゲーション" className="hidden lg:flex items-center gap-4 xl:gap-6">
           {HEADER_CONTENT.navItems.map((item) => (
             <a
               key={item.href}

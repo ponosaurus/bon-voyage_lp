@@ -31,6 +31,7 @@ project-root/
 │   │   ├── ui/              # SharpButton, DoubleBorderCard, IslamicDivider, OctagramIcon, SmartImage, EditorialModal 等
 │   │   ├── Header.tsx
 │   │   ├── Hero.tsx
+│   │   ├── AboutBvp.tsx
 │   │   ├── ConceptSection.tsx
 │   │   ├── TwoStageStrategy.tsx
 │   │   ├── FourPillars.tsx
@@ -53,7 +54,7 @@ project-root/
 2. **角丸の完全排除**: Tailwindの `rounded-sm`, `rounded-md`, `rounded-lg`, `rounded-xl`, `rounded-2xl`, `rounded-full` は原則使用しないこと（丸いドット等の最小要素を除く）。
 3. **画像未配置時のフォールバック**: `public/images/` にまだ実画像がない状態でもレイアウトが崩れないよう、羊皮紙トーン＋イスラム幾何学の枠線＋推奨ファイル名を表示する美しいプレースホルダーコンポーネントを用意し、画像配置後は自動で切り替わるようにすること。
 4. **羊皮紙の質感**: `index.css` でSVGノイズフィルター（`feTurbulence`）を極薄（`opacity: 0.03〜0.05`）で背景に重ね、フラットすぎる単色背景を避けること。
-5. **外部リンクと公開前ポップアップ制御**: 投票サイトURL（`votingUrl`）、相談用Instagram URL（`instagramUrl`）、相談用X URL（`xUrl`）は `src/data/content.ts` 先頭の `EXTERNAL_CONFIG` で一元管理すること。URLが空文字（`''`）の間はクリック時に「投票期間前」「相談用アカウント近日公開予定」のシャープな案内モーダルを表示し、URLを記入するだけで自動的に外部リンク遷移へ切り替わるようにすること。
+5. **外部リンクと公開前ポップアップ制御**: Bon Voyage Project 公式サイトURL（`officialSiteUrl`）、招待コード（`inviteCode`）、投票サイトURL（`votingUrl`）、相談用Instagram URL（`instagramUrl`）、相談用X URL（`xUrl`）は `src/data/content.ts` 先頭の `EXTERNAL_CONFIG` で一元管理すること。投票URL等が空文字（`''`）の間はクリック時に「投票期間前」「相談用アカウント近日公開予定」のシャープな案内モーダルを表示し、URLを記入するだけで自動的に外部リンク遷移へ切り替わるようにすること。
 
 ## 4. パフォーマンス・SEO / OGP 要件
 

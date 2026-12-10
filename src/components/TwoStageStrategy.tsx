@@ -15,7 +15,7 @@ export const TwoStageStrategy: React.FC = () => {
         <Reveal>
           <SectionHeader
             code={STRATEGY_CONTENT.code}
-            chapterNum="02"
+            chapterNum="03"
             heading={STRATEGY_CONTENT.heading}
             intro={STRATEGY_CONTENT.intro}
             accent="amber"

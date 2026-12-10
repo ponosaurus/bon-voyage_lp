@@ -41,7 +41,7 @@ export const ScheduleRoadmap: React.FC = () => {
         <Reveal>
           <SectionHeader
             code={SCHEDULE_CONTENT.code}
-            chapterNum="05"
+            chapterNum="06"
             heading={SCHEDULE_CONTENT.heading}
             accent="amber"
           />

@@ -10,6 +10,7 @@ import {
 } from './data/content';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { AboutBvp } from './components/AboutBvp';
 import { ConceptSection } from './components/ConceptSection';
 import { TwoStageStrategy } from './components/TwoStageStrategy';
 import { FourPillars } from './components/FourPillars';
@@ -92,6 +93,7 @@ export const App: React.FC = () => {
             onVoteClick={() => setActiveNotice('voting')}
             onConsultClick={() => setActiveNotice('instagram')}
           />
+          <AboutBvp />
           <ConceptSection />
           <TwoStageStrategy />
           <FourPillars />
