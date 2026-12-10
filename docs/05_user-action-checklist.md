@@ -14,27 +14,20 @@ LPのコード実装・デザイン改修・リンク公開前の案内ポップ
 - [ ] **「この旅行計画に投票する」ボタンの確認**
   - [ ] ヘッダー右上・Hero・フッター（およびスマホ幅での下部固定バー）のボタン文言が「この旅行計画に投票する」になっているか確認する
   - [ ] クリックすると **「現在はまだ投票期間前です」** のポップアップが表示され、`×` ボタン・`閉じる` ボタン・背景クリック・`Esc` キーで閉じられるか確認する
-- [ ] **「InstagramのDMで相談する」導線の確認**
-  - [ ] Heroボタン下のリンク、スマホ下部固定バーの `DMで相談`、フッターの `InstagramのDMで相談する` をクリックすると **「相談用Instagramは近日公開予定です」** のポップアップが表示されるか確認する
+- [ ] **相談窓口（Instagram / X DM）導線の確認**
+  - [ ] Heroボタン下のリンクとフッターの `InstagramのDMで相談する`（`@mibuki.takei`）・`XのDMで相談する`（`@ponosaurus`）から、各アカウントページへ正しく飛べるか確認する
+  - [ ] スマホ幅で下部固定バーの `DMで相談` を押すとフッターの相談窓口（Instagram / Xボタン）へスクロールするか確認する
 
 ---
 
-## STEP 1. 相談用 Instagram アカウントの開設とURL設定【開設次第】
+## STEP 1. 相談用 SNS（Instagram / X）設定【リンク組み込み済み】
 
-Googleフォーム等の自作は不要です。相談窓口となる Instagram アカウントを作成したら、URLを1箇所記入するだけで準備中ポップアップから Instagram への直接リンクに自動切り替えされます。
+Instagram（`@mibuki.takei`）および X（`@ponosaurus`）の相談窓口リンクは `src/data/content.ts` に設定済みです。
 
-- [ ] 相談・発信用の Instagram アカウントを開設する（DMを受け取れる設定にしておく）
-- [ ] プロフィール欄にこのLPの公開URL（`https://ponosaurus.github.io/bon-voyage_lp/`）を記載する
-- [ ] `src/data/content.ts` 先頭の `EXTERNAL_CONFIG.instagramUrl` にアカウントURLを記入する
-
-```ts
-export const EXTERNAL_CONFIG = {
-  votingUrl: '',
-  /** ↓ ここを書き換えると「近日公開予定」ポップアップから Instagram 遷移へ自動で切り替わります */
-  instagramUrl: 'https://www.instagram.com/あなたのID/',
-  youtubeVideoId: '',
-} as const;
-```
+- [x] 相談窓口用 Instagram（`https://www.instagram.com/mibuki.takei/`）をLPへ連携
+- [x] 相談窓口用 X（`https://x.com/ponosaurus`）をLPへ連携
+- [ ] Instagram・X 両方のアカウントでDMを受け取れる設定になっているか確認する（Xは「設定とプライバシー → ダイレクトメッセージ」で、フォローしていない人からの受信を許可）
+- [ ] Instagram・X のプロフィール欄にこのLPの公開URL（`https://ponosaurus.github.io/bon-voyage_lp/`）を記載する
 
 ---
 
@@ -49,23 +42,22 @@ Bon Voyage Project 公式サイト側であなたの旅行計画の投票ペー�
 export const EXTERNAL_CONFIG = {
   /** ↓ ここを書き換えると「投票期間前」ポップアップから公式投票ページ遷移へ自動で切り替わります */
   votingUrl: 'https://bonvoyage-project.com/あなたの投票ページURL',
-  instagramUrl: 'https://www.instagram.com/あなたのID/',
-  youtubeVideoId: '',
+  instagramUrl: 'https://www.instagram.com/mibuki.takei/',
+  xUrl: 'https://x.com/ponosaurus',
 } as const;
 ```
 
 ---
 
-## STEP 3. 画像・背景透過イラスト（全10点）の準備と配置【順次差し替えOK】
+## STEP 3. 画像・背景透過イラスト（全9点）の準備と配置【順次差し替えOK】
 
 作成した画像を **`public/images/`** フォルダ内に下記のファイル名で保存するだけで、自動的にドラフト線画から実イラストへ切り替わります（コード編集は不要です）。
 
-LPは雑誌特集号のように**「背景透過のイラスト（透過WebP）を枠なしでドーンと大きく載せる」**レイアウトに対応しています（`movie-thumb.webp` と `ogp.jpg` のみ通常の矩形画像です）。
+LPは雑誌特集号のように**「背景透過のイラスト（透過WebP）を枠なしでドーンと大きく載せる」**レイアウトに対応しています（`ogp.jpg` のみ通常の矩形画像です）。
 
 | 状態 | ファイル名 | 配置箇所 | 推奨形式 / 解像度目安 | 用意するビジュアルの内容 |
 | :-: | :--- | :--- | :--- | :--- |
 | [ ] | `hero-main.webp` | Hero（FV右・大型カットアウト） | **背景透過WebP**（`1200×1500px` 前後） | チャイ、モザイクランプ、スマホ、建築モチーフなどを組み合わせた象徴的な大型透過イラスト（背面に真鍮の尖頭アーチ線画が重なります） |
-| [ ] | `movie-thumb.webp` | Concept（動画プレーヤー枠） | **16:9 矩形WebP**（`1280×720px` 以上） | アピール動画のサムネイル画像（動画枠のため背景ありの16:9画像が最適） |
 | [ ] | `strategy-first.webp` | 二段構え戦略（前半） | **背景透過WebP**（`1000×800px` 前後） | 砂糖祭のチャイ、和菓子とバクラヴァが並ぶ穏やかな交流カットアウトイラスト |
 | [ ] | `strategy-second.webp` | 二段構え戦略（後半） | **背景透過WebP**（`1000×800px` 前後） | 営業再開したグランドバザールのモザイクランプ群や交渉シーンのカットアウトイラスト |
 | [ ] | `pillar-app.webp` | 4つの挑戦 `01` | **背景透過WebP**（`1200×900px` 前後） | ノートPC、値切り交渉アプリUIが表示されたスマホ、付箋などの大型透過イラスト |
@@ -79,15 +71,7 @@ LPは雑誌特集号のように**「背景透過のイラスト（透過WebP）
 
 ---
 
-## STEP 4. アピール動画のアップロードと連携【動画完成時】
-
-- [ ] 60秒アピール動画が完成したら、YouTubeへアップロードする（公開設定は **「公開」** または **「限定公開」** に設定 ※「非公開」だと埋め込み再生できません）
-- [ ] YouTubeのURLから **11桁の動画ID** をコピーし、`src/data/content.ts` の `EXTERNAL_CONFIG.youtubeVideoId` に貼り付ける
-- [ ] LP上で再生ボタンをクリックし、動画が正常に再生されるか確認する
-
----
-
-## STEP 5. GitHub Pages への反映（更新のたびに自動公開）
+## STEP 4. GitHub Pages への反映（更新のたびに自動公開）
 
 リポジトリは `https://github.com/ponosaurus/bon-voyage_lp` と連携済みです。
 
@@ -105,7 +89,7 @@ git push
 
 ---
 
-## STEP 6. 実機テスト＆広報チェック
+## STEP 5. 実機テスト＆広報チェック
 
 - [ ] **スマートフォン実機での確認**
   - [ ] 自分のスマホで公開URL（`https://ponosaurus.github.io/bon-voyage_lp/`）を開き、文字サイズ・改行位置・ポップアップ表示を確認する

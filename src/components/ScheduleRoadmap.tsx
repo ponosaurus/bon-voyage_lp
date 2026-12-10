@@ -230,10 +230,11 @@ export const ScheduleRoadmap: React.FC = () => {
               {/* Large Frameless Cutout Zine Mockup Illustration */}
               <SmartImage
                 asset={SCHEDULE_CONTENT.zineImage}
-                aspectClass="aspect-[5/4]"
+                aspectClass="aspect-[16/11]"
                 variant="cutout"
                 backdrop="medallion"
-                className="mb-6"
+                className="max-w-[420px] mx-auto mb-5"
+                imgClassName="scale-[1.18] sm:scale-[1.22]"
               />
 
               <div className="divide-y divide-hairline border-t border-b border-hairline-strong">

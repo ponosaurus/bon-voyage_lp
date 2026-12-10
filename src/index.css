@@ -78,6 +78,19 @@
   opacity: 0.038;
 }
 
+/* Soft diffused ink text-shadows for Hero logo headline keywords */
+.title-soft-shadow {
+  text-shadow:
+    2px 3px 7px rgba(42, 33, 28, 0.2),
+    0 5px 14px rgba(42, 33, 28, 0.12);
+}
+
+.title-soft-shadow-strong {
+  text-shadow:
+    2px 4px 8px rgba(42, 33, 28, 0.24),
+    0 6px 16px rgba(42, 33, 28, 0.14);
+}
+
 /* Chamfered 45-degree corners for solid ticket stamps & badges */
 .chamfer-sm {
   clip-path: polygon(

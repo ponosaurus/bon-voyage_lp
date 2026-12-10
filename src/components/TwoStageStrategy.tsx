@@ -41,11 +41,11 @@ export const TwoStageStrategy: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2">
           {/* LEFT PANEL: First Half — Sugar Feast on Light Parchment */}
-          <div className="bg-parchment amber-lattice-subtle px-5 sm:px-10 lg:px-14 xl:px-20 py-14 sm:py-20 lg:border-r border-hairline-strong">
+          <div className="bg-parchment amber-lattice-subtle px-5 sm:px-10 lg:px-12 xl:px-16 py-12 sm:py-16 lg:border-r border-hairline-strong">
             <Reveal className="max-w-[520px] mx-auto lg:ml-auto lg:mr-4 flex flex-col justify-between h-full">
               <div>
                 {/* Giant Stage Title & Date */}
-                <div className="flex items-end justify-between gap-4 pb-5 mb-8 border-b border-hairline-strong">
+                <div className="flex items-end justify-between gap-4 pb-4 mb-6 border-b border-hairline-strong">
                   <div className="flex items-baseline gap-4">
                     <span className="font-mincho text-4xl sm:text-5xl font-extrabold text-amber leading-none">
                       前半
@@ -71,7 +71,8 @@ export const TwoStageStrategy: React.FC = () => {
                   aspectClass="aspect-[5/4]"
                   variant="cutout"
                   backdrop="medallion"
-                  className="mb-8"
+                  className="mb-5 sm:mb-6"
+                  imgClassName="scale-[1.2] sm:scale-[1.24]"
                 />
 
                 <h3 className="font-mincho text-2xl sm:text-[28px] font-extrabold leading-[1.35] text-ink">
@@ -102,11 +103,11 @@ export const TwoStageStrategy: React.FC = () => {
           </div>
 
           {/* RIGHT PANEL: Second Half — Bazaar Battle on Deeper Warm Kraft */}
-          <div className="bg-kraft kraft-ruled-grid px-5 sm:px-10 lg:px-14 xl:px-20 py-14 sm:py-20">
+          <div className="bg-kraft kraft-ruled-grid px-5 sm:px-10 lg:px-12 xl:px-16 py-12 sm:py-16">
             <Reveal delay={0.1} className="max-w-[520px] mx-auto lg:mr-auto lg:ml-4 flex flex-col justify-between h-full">
               <div>
                 {/* Giant Stage Title & Date */}
-                <div className="flex items-end justify-between gap-4 pb-5 mb-8 border-b border-ink/30">
+                <div className="flex items-end justify-between gap-4 pb-4 mb-6 border-b border-ink/30">
                   <div className="flex items-baseline gap-4">
                     <span className="font-mincho text-4xl sm:text-5xl font-extrabold text-crimson leading-none">
                       後半
@@ -132,7 +133,8 @@ export const TwoStageStrategy: React.FC = () => {
                   aspectClass="aspect-[5/4]"
                   variant="cutout"
                   backdrop="compass"
-                  className="mb-8"
+                  className="mb-5 sm:mb-6"
+                  imgClassName="scale-[1.16] sm:scale-[1.2]"
                 />
 
                 <h3 className="font-mincho text-2xl sm:text-[28px] font-extrabold leading-[1.35] text-ink">

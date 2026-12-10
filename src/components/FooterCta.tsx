@@ -16,6 +16,8 @@ export const FooterCta: React.FC<FooterCtaProps> = ({ onVoteClick, onConsultClic
   const hasVotingUrl = votingUrl.length > 0;
   const instagramUrl = EXTERNAL_CONFIG.instagramUrl.trim();
   const hasInstagramUrl = instagramUrl.length > 0;
+  const xUrl = EXTERNAL_CONFIG.xUrl.trim();
+  const hasXUrl = xUrl.length > 0;
 
   return (
     <footer
@@ -76,17 +78,30 @@ export const FooterCta: React.FC<FooterCtaProps> = ({ onVoteClick, onConsultClic
                   {FOOTER_CONTENT.consultNote}
                 </p>
 
-                <div className="flex justify-center">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
                   <SharpButton
                     href={hasInstagramUrl ? instagramUrl : undefined}
                     external={hasInstagramUrl}
                     onClick={hasInstagramUrl ? undefined : onConsultClick}
                     variant="amber"
                     size="md"
-                    className="w-full sm:w-auto min-w-[260px]"
+                    className="w-full sm:w-auto sm:min-w-[240px]"
                   >
                     <MessageCircle size={16} strokeWidth={1.5} />
-                    <span>{FOOTER_CONTENT.consultButton}</span>
+                    <span>{FOOTER_CONTENT.consultInstagramButton}</span>
+                    <ArrowUpRight size={15} strokeWidth={1.5} />
+                  </SharpButton>
+
+                  <SharpButton
+                    href={hasXUrl ? xUrl : undefined}
+                    external={hasXUrl}
+                    onClick={hasXUrl ? undefined : onConsultClick}
+                    variant="amber"
+                    size="md"
+                    className="w-full sm:w-auto sm:min-w-[240px]"
+                  >
+                    <MessageCircle size={16} strokeWidth={1.5} />
+                    <span>{FOOTER_CONTENT.consultXButton}</span>
                     <ArrowUpRight size={15} strokeWidth={1.5} />
                   </SharpButton>
                 </div>

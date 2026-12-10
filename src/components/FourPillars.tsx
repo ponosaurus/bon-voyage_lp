@@ -82,7 +82,7 @@ export const FourPillars: React.FC = () => {
             const isEven = index % 2 === 1;
             return (
               <Reveal key={pillar.num} delay={0.05}>
-                <article className="py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                <article className="py-10 sm:py-14 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                   {/* Large Transparent Cutout Illustration Column */}
                   <div
                     className={`lg:col-span-6 ${
@@ -91,10 +91,11 @@ export const FourPillars: React.FC = () => {
                   >
                     <SmartImage
                       asset={pillar.image}
-                      aspectClass="aspect-[4/3]"
+                      aspectClass="aspect-[5/4]"
                       variant="cutout"
                       backdrop={isEven ? 'compass' : 'medallion'}
-                      className="max-w-[540px] mx-auto"
+                      className="max-w-[460px] lg:max-w-[480px] mx-auto"
+                      imgClassName="scale-[1.2] sm:scale-[1.24] -translate-y-1.5"
                     />
                   </div>
 

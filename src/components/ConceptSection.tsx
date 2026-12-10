@@ -1,23 +1,9 @@
-import React, { useState } from 'react';
-import { Play } from 'lucide-react';
-import { CONCEPT_CONTENT, EXTERNAL_CONFIG, IMAGE_ASSETS } from '../data/content';
+import React from 'react';
+import { CONCEPT_CONTENT } from '../data/content';
 import { OctagramIcon } from './ui/OctagramIcon';
 import { Reveal } from './ui/Reveal';
-import { SmartImage } from './ui/SmartImage';
 
-export const ConceptMovie: React.FC = () => {
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [showPendingNotice, setShowPendingNotice] = useState(false);
-  const hasYoutubeId = EXTERNAL_CONFIG.youtubeVideoId.trim().length > 0;
-
-  const handlePlayClick = () => {
-    if (hasYoutubeId) {
-      setIsPlaying(true);
-    } else {
-      setShowPendingNotice(true);
-    }
-  };
-
+export const ConceptSection: React.FC = () => {
   return (
     <section
       id="concept"
@@ -132,72 +118,6 @@ export const ConceptMovie: React.FC = () => {
                 </div>
               );
             })}
-          </div>
-        </Reveal>
-
-        {/* Part 3: High-Contrast Cinema Mat Frame for Trailer */}
-        <Reveal delay={0.16} className="mt-16 sm:mt-20">
-          <div id="trailer" className="scroll-mt-24 max-w-4xl mx-auto">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
-              <div className="inline-flex items-center gap-2.5">
-                <OctagramIcon size={14} className="text-crimson" filled />
-                <span className="font-mono text-xs font-bold tracking-[0.22em] text-crimson uppercase">
-                  {CONCEPT_CONTENT.trailerCode}
-                </span>
-              </div>
-              <h3 className="font-mincho text-xl sm:text-2xl font-extrabold text-ink">
-                {CONCEPT_CONTENT.trailerHeading}
-              </h3>
-            </div>
-
-            {/* Bold Ink-Framed Theatre Box */}
-            <div className="border-2 border-ink bg-parchment p-2 sm:p-3 shadow-[8px_8px_0px_rgba(42,33,28,0.16)]">
-              {hasYoutubeId && isPlaying ? (
-                <div className="relative w-full aspect-video bg-ink">
-                  <iframe
-                    className="absolute inset-0 w-full h-full"
-                    src={`https://www.youtube-nocookie.com/embed/${EXTERNAL_CONFIG.youtubeVideoId}?autoplay=1&rel=0`}
-                    title={CONCEPT_CONTENT.trailerHeading}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-              ) : (
-                <div className="relative w-full aspect-video overflow-hidden group">
-                  <SmartImage
-                    asset={IMAGE_ASSETS.movieThumb}
-                    aspectClass="aspect-video"
-                    variant="framed"
-                    className="!border-0 !p-0 h-full"
-                  />
-
-                  <button
-                    type="button"
-                    onClick={handlePlayClick}
-                    aria-label={`${CONCEPT_CONTENT.trailerHeading}を再生`}
-                    className="absolute inset-0 z-20 flex items-end justify-end bg-ink/10 hover:bg-ink/25 transition-colors duration-300 cursor-pointer p-3 sm:p-5"
-                  >
-                    <div className="inline-flex items-center gap-2.5 px-4 sm:px-6 py-2.5 sm:py-3 min-h-[44px] sm:min-h-[50px] bg-crimson text-parchment border border-parchment/40 group-hover:bg-ink transition-colors duration-300 shadow-[4px_4px_0px_rgba(42,33,28,0.35)]">
-                      <Play size={16} strokeWidth={1.5} className="shrink-0 fill-current" />
-                      <span className="font-mono text-[11px] sm:text-xs font-bold tracking-[0.16em]">
-                        {hasYoutubeId ? 'PLAY TRAILER (01:00)' : 'TRAILER PREVIEW (60 SEC)'}
-                      </span>
-                    </div>
-                  </button>
-                </div>
-              )}
-
-              {!hasYoutubeId && showPendingNotice && (
-                <div className="mt-2.5 px-4 py-2.5 border border-amber/50 bg-aged flex items-center justify-between gap-3">
-                  <p className="text-xs sm:text-sm text-ink">
-                    {CONCEPT_CONTENT.trailerFallbackNote}
-                  </p>
-                  <span className="font-mono text-[10px] font-bold tracking-[0.16em] text-amber uppercase shrink-0">
-                    COMING SOON
-                  </span>
-                </div>
-              )}
-            </div>
           </div>
         </Reveal>
       </div>

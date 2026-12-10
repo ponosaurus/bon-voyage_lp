@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { ImageAssetSpec } from '../../data/content';
 import { OctagramIcon } from './OctagramIcon';
 
@@ -7,13 +7,15 @@ interface SmartImageProps {
   aspectClass?: string;
   /**
    * 'cutout': Frameless oversized mode for transparent-background illustrations (object-contain, no box fill).
-   * 'framed': Classic editorial double-border plate for rectangular media such as video posters.
+   * 'framed': Classic editorial double-border plate for rectangular media.
    */
   variant?: 'cutout' | 'framed';
   /** Geometric brass linework drawn behind transparent cutout illustrations */
   backdrop?: 'arch' | 'medallion' | 'compass' | 'none';
   priority?: boolean;
   className?: string;
+  /** Extra classes for the loaded <img> in cutout mode (e.g. scale) */
+  imgClassName?: string;
 }
 
 export const SmartImage: React.FC<SmartImageProps> = ({
@@ -23,9 +25,24 @@ export const SmartImage: React.FC<SmartImageProps> = ({
   backdrop = 'medallion',
   priority = false,
   className = '',
+  imgClassName = '',
 }) => {
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    setHasError(false);
+    setIsLoaded(false);
+    const img = imgRef.current;
+    if (img && img.complete) {
+      if (img.naturalWidth > 0) {
+        setIsLoaded(true);
+      } else {
+        setHasError(true);
+      }
+    }
+  }, [asset.src]);
 
   const renderBackdropGeometry = () => {
     if (backdrop === 'none') return null;
@@ -216,37 +233,42 @@ export const SmartImage: React.FC<SmartImageProps> = ({
   if (variant === 'cutout') {
     return (
       <div className={`relative w-full select-none ${aspectClass} ${className}`}>
-        {/* Subtle editorial crop / registration marks (tonbo) */}
-        <span
-          className="pointer-events-none absolute top-0 left-0 w-3.5 h-3.5 border-t border-l border-brass/55"
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute top-0 right-0 w-3.5 h-3.5 border-t border-r border-brass/55"
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute bottom-0 left-0 w-3.5 h-3.5 border-b border-l border-brass/55"
-          aria-hidden="true"
-        />
-        <span
-          className="pointer-events-none absolute bottom-0 right-0 w-3.5 h-3.5 border-b border-r border-brass/55"
-          aria-hidden="true"
-        />
+        {/* Subtle editorial crop / registration marks (tonbo) — shown only when backdrop is active or placeholder is visible */}
+        {backdrop !== 'none' && (!isLoaded || hasError) && (
+          <>
+            <span
+              className="pointer-events-none absolute top-0 left-0 w-3.5 h-3.5 border-t border-l border-brass/55"
+              aria-hidden="true"
+            />
+            <span
+              className="pointer-events-none absolute top-0 right-0 w-3.5 h-3.5 border-t border-r border-brass/55"
+              aria-hidden="true"
+            />
+            <span
+              className="pointer-events-none absolute bottom-0 left-0 w-3.5 h-3.5 border-b border-l border-brass/55"
+              aria-hidden="true"
+            />
+            <span
+              className="pointer-events-none absolute bottom-0 right-0 w-3.5 h-3.5 border-b border-r border-brass/55"
+              aria-hidden="true"
+            />
+          </>
+        )}
 
-        {/* Geometric brass linework halo behind the transparent illustration */}
-        {renderBackdropGeometry()}
+        {/* Geometric brass linework halo — only for draft placeholders; loaded 3D dioramas bring their own architecture */}
+        {(!isLoaded || hasError) && renderBackdropGeometry()}
 
         {/* Actual Transparent Cutout Illustration (object-contain, generous scale, zero cropping) */}
         {!hasError && (
           <img
+            ref={imgRef}
             src={asset.src}
             alt={asset.alt}
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
             onLoad={() => setIsLoaded(true)}
             onError={() => setHasError(true)}
-            className={`relative z-10 w-full h-full object-contain drop-shadow-[0_14px_24px_rgba(42,33,28,0.13)] transition-opacity duration-500 ${
+            className={`relative z-10 w-full h-full object-contain drop-shadow-[0_22px_28px_rgba(42,33,28,0.16)] transition-opacity duration-500 ${imgClassName} ${
               isLoaded ? 'opacity-100' : 'opacity-0'
             }`}
           />
@@ -275,7 +297,7 @@ export const SmartImage: React.FC<SmartImageProps> = ({
     );
   }
 
-  // Mode 2: Framed Plate (Used for 16:9 Trailer Video Poster)
+  // Mode 2: Framed Plate (Classic editorial double-border plate for rectangular media)
   return (
     <div
       className={`relative w-full border border-hairline-strong p-[3px] bg-parchment ${aspectClass} ${className}`}
@@ -283,6 +305,7 @@ export const SmartImage: React.FC<SmartImageProps> = ({
       <div className="relative w-full h-full border border-brass/45 overflow-hidden bg-aged">
         {!hasError && (
           <img
+            ref={imgRef}
             src={asset.src}
             alt={asset.alt}
             loading={priority ? 'eager' : 'lazy'}

@@ -10,7 +10,7 @@ import {
 } from './data/content';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { ConceptMovie } from './components/ConceptMovie';
+import { ConceptSection } from './components/ConceptSection';
 import { TwoStageStrategy } from './components/TwoStageStrategy';
 import { FourPillars } from './components/FourPillars';
 import { ExperimentPreview } from './components/ExperimentPreview';
@@ -28,8 +28,6 @@ export const App: React.FC = () => {
 
   const votingUrl = EXTERNAL_CONFIG.votingUrl.trim();
   const hasVotingUrl = votingUrl.length > 0;
-  const instagramUrl = EXTERNAL_CONFIG.instagramUrl.trim();
-  const hasInstagramUrl = instagramUrl.length > 0;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -94,7 +92,7 @@ export const App: React.FC = () => {
             onVoteClick={() => setActiveNotice('voting')}
             onConsultClick={() => setActiveNotice('instagram')}
           />
-          <ConceptMovie />
+          <ConceptSection />
           <TwoStageStrategy />
           <FourPillars />
           <IslamicDivider variant="band" accent="crimson" />
@@ -129,13 +127,11 @@ export const App: React.FC = () => {
             </SharpButton>
 
             <SharpButton
-              href={hasInstagramUrl ? instagramUrl : undefined}
-              external={hasInstagramUrl}
-              onClick={hasInstagramUrl ? undefined : () => setActiveNotice('instagram')}
+              href="#contact"
               variant="amber"
               size="sm"
               className="shrink-0 px-3 whitespace-nowrap"
-              ariaLabel={FOOTER_CONTENT.consultButton}
+              ariaLabel={FOOTER_CONTENT.mobileConsultShort}
             >
               <MessageCircle size={14} strokeWidth={1.5} />
               <span>{FOOTER_CONTENT.mobileConsultShort}</span>

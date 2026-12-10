@@ -16,9 +16,12 @@ export const EXTERNAL_CONFIG = {
    * - 空文字（''）の間はクリック時に「相談用Instagramは近日公開予定です」ポップアップを表示します。
    * - アカウント開設後にURLを記入すると、自動的にInstagramへの遷移に切り替わります。
    */
-  instagramUrl: '',
-  /** YouTube アピール動画ID（公開後に11桁のIDを設定すると埋め込み再生に切り替わります。例: 'dQw4w9WgXcQ'） */
-  youtubeVideoId: '',
+  instagramUrl: 'https://www.instagram.com/mibuki.takei/',
+  /**
+   * 相談窓口用の X (Twitter) アカウントURL（DM相談用）
+   * - 空文字（''）の間はクリック時に「相談用アカウントは近日公開予定です」ポップアップを表示します。
+   */
+  xUrl: 'https://x.com/ponosaurus',
 } as const;
 
 export interface ImageAssetSpec {
@@ -36,15 +39,8 @@ export const IMAGE_ASSETS = {
     filename: 'hero-main.webp',
     src: `${BASE_URL}images/hero-main.webp`,
     alt: 'イスタンブールの街並みとモザイクランプ、チャイが並ぶ旅のメインビジュアル',
-    ratioLabel: 'CUTOUT // 4:5',
+    ratioLabel: 'CUTOUT // 5:4',
     sceneHint: '背景透過イラスト推奨：チャイ・モザイクランプ・街並みモチーフ',
-  },
-  movieThumb: {
-    filename: 'movie-thumb.webp',
-    src: `${BASE_URL}images/movie-thumb.webp`,
-    alt: 'アピール動画サムネイル：60秒でわかる、この旅の全体像',
-    ratioLabel: '16:9 TRAILER',
-    sceneHint: 'アピール動画サムネイル（1280×720px以上推奨）',
   },
   strategyFirst: {
     filename: 'strategy-first.webp',
@@ -97,6 +93,18 @@ export const IMAGE_ASSETS = {
   },
 } as const satisfies Record<string, ImageAssetSpec>;
 
+/** Hero title logo lockup decorative icons (transparent WebP, brass tone) */
+export const HERO_LOGO_ICONS = {
+  code: {
+    filename: 'icon-code.webp',
+    src: `${BASE_URL}images/icon-code.webp`,
+  },
+  phone: {
+    filename: 'icon-phone.webp',
+    src: `${BASE_URL}images/icon-phone.webp`,
+  },
+} as const;
+
 export const HEADER_CONTENT = {
   brandEn: 'BON VOYAGE // ISTANBUL',
   brandSub: 'FIELDWORK EDITION 2027',
@@ -119,8 +127,9 @@ export const HERO_CONTENT = {
   locationCode: 'ISTANBUL, TURKEY',
   dateNote: '※ 3月8日（月）出発の可能性あり（5泊6日）',
   primaryCta: 'この旅行計画に投票する',
-  secondaryCta: '紹介動画を見る',
-  consultLinkLabel: '事前の質問・相談は Instagram DM へ',
+  consultPrefix: '事前の質問・相談：',
+  consultInstagramLabel: 'Instagram DM (@mibuki.takei)',
+  consultXLabel: 'X DM (@ponosaurus)',
   coordinates: '41°00′30″N 28°58′06″E',
   editionStamp: 'VOL.01 // GRAND BAZAAR EXPEDITION',
 } as const;
@@ -154,9 +163,6 @@ export const CONCEPT_CONTENT = {
       summary: '旅と開発の記録を同人誌・ブログとして公開',
     },
   ],
-  trailerCode: 'PROJECT TRAILER',
-  trailerHeading: '60秒でわかる、この旅の全体像',
-  trailerFallbackNote: 'アピール動画は現在制作・準備中です。公開次第こちらでご視聴いただけます。',
 } as const;
 
 export const STRATEGY_CONTENT = {
@@ -432,11 +438,12 @@ export const FAQ_CONTENT = {
 export const FOOTER_CONTENT = {
   code: '07 / VOTE & CONTACT',
   heading: 'イスタンブールでの体験を、一緒に丸ごと楽しみませんか？',
-  lead: 'この旅行計画への応援・参加申し込みは、Bon Voyage Project 公式ページからの「投票」で行います。少しでも気になる方・話だけ聞いてみたいという段階の方も大歓迎ですので、InstagramのDMよりお気軽にご相談ください。',
+  lead: 'この旅行計画への応援・参加申し込みは、Bon Voyage Project 公式ページからの「投票」で行います。少しでも気になる方・話だけ聞いてみたいという段階の方も大歓迎ですので、Instagram または X のDMよりお気軽にご相談ください。',
   voteButton: 'この旅行計画に投票する',
-  consultHeading: 'CONSULTATION DESK // INSTAGRAM DM',
-  consultNote: '質問・相談窓口（まずは話だけ聞いてみたい方もこちら）',
-  consultButton: 'InstagramのDMで相談する',
+  consultHeading: 'CONSULTATION DESK // INSTAGRAM & X DM',
+  consultNote: '質問・相談窓口（まずは話だけ聞いてみたい方もDMでお気軽にどうぞ）',
+  consultInstagramButton: 'InstagramのDMで相談する',
+  consultXButton: 'XのDMで相談する',
   mobileConsultShort: 'DMで相談',
   copyright: '© 2026-2027 Bon voyage Project Istanbul Team.',
 } as const;
@@ -462,16 +469,16 @@ export const POPUP_NOTICES: Record<NoticeModalType, NoticeModalSpec> = {
       '現在はまだ公式の投票ページが公開されていないため、投票期間がスタートし次第、こちらのボタンから投票ページへ進めるようになります。公開まで今しばらくお待ちください！',
     ],
     subNote:
-      '※ 企画について事前に聞いてみたいことがある方は、相談窓口（Instagram DM・近日公開予定）よりお気軽にご連絡ください。',
+      '※ 企画について事前に聞いてみたいことがある方は、ページ下部の相談窓口（Instagram / X のDM）よりお気軽にご連絡ください。',
     closeLabel: '閉じる',
   },
   instagram: {
     badge: 'CONSULTATION DESK // COMING SOON',
     accent: 'amber',
-    title: '相談用Instagramは近日公開予定です',
+    title: '相談用アカウントは近日公開予定です',
     paragraphs: [
-      '「少し気になる」「まずは話だけ聞いてみたい」といった事前のご質問・ご相談は、InstagramのDMにて受け付ける予定です。',
-      '現在専用アカウントを準備中のため、近日中にリンクを設置いたします。もう少々お待ちください！',
+      '「少し気になる」「まずは話だけ聞いてみたい」といった事前のご質問・ご相談は、SNSのDMにて受け付ける予定です。',
+      '現在アカウントを準備中のため、近日中にリンクを設置いたします。もう少々お待ちください！',
     ],
     closeLabel: '閉じる',
   },
